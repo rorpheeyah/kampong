@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kampong: build your own little world</title>
+  <meta name="description" content="A calm town-building game in your browser. Lay roads, plant trees, open new land, then walk through the town you made. Free, no account, no waiting.">
+  <meta property="og:title" content="Kampong"><meta property="og:description" content="Build your own little world, then walk through it."><meta property="og:type" content="website"><meta property="og:url" content="https://rorpheeyah.github.io/kampong/"><meta property="og:image" content="https://rorpheeyah.github.io/kampong/home/day.jpg"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <script type="module" crossorigin src="./assets/index-BDWdQ9Wf.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/700-D8MdXieO.js">
+  <link rel="modulepreload" crossorigin href="./assets/page-BUXMBT8I.js">
+  <link rel="modulepreload" crossorigin href="./assets/towns-oiu2zfQ4.js">
+  <link rel="stylesheet" crossorigin href="./assets/700-CP4ZTUmt.css">
+  <link rel="stylesheet" crossorigin href="./assets/page-CaAlDbxS.css">
+</head>
+<body class="front">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top"><a class="brand" href="./"><img src="./logo.svg" alt="" width="44" height="44"><b>Kampong</b></a><nav aria-label="Main"><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a></nav><a class="play small" href="./game.html"><b>Play</b></a></header>
+  <main id="main">
+    <section class="hero">
+      <img class="view" src="./home/day.jpg" alt=""><img class="view late" src="./home/night.jpg" alt="">
+      <div class="card">
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="8 30 184 146" role="img" aria-label="Kampong">
+  <g class="l-tile">
+    <path fill="#a8693f" d="M20 102 100 142V168L20 128Z"/><path fill="#8a5232" d="M180 102 100 142V168L180 128Z"/>
+    <path fill="#6fae4a" d="M20 102 100 142V150L20 110Z"/><path fill="#5b983d" d="M180 102 100 142V150L180 110Z"/>
+    <path fill="#8fce5c" d="M100 62 180 102 100 142 20 102Z"/>
+  </g>
+  <g class="l-river">
+    <path fill="#4fb8d6" d="M128 76C116 92 106 93 92 98S68 108 56 120L74 129C84 118 98 115 112 108S134 97 144 84Z"/>
+    <path fill="#3a9dbd" d="M56 120 74 129V141L56 132Z"/>
+  </g>
+  <g class="l-palm">
+    <path fill="none" stroke="#7a5638" stroke-width="5" stroke-linecap="round" d="M60 101Q57 78 61 56"/>
+    <g fill="#2f8a4e">
+      <path d="M61 55Q53 42 61 32 69 42 61 55Z"/>
+      <path d="M61 55Q53 42 61 32 69 42 61 55Z" transform="rotate(48 61 55)"/><path d="M61 55Q53 42 61 32 69 42 61 55Z" transform="rotate(-48 61 55)"/>
+      <path d="M61 55Q53 42 61 32 69 42 61 55Z" transform="rotate(130 61 55)"/><path d="M61 55Q53 42 61 32 69 42 61 55Z" transform="rotate(-130 61 55)"/>
+    </g>
+    <g fill="#3fa65f"><path d="M61 55Q53 42 61 32 69 42 61 55Z" transform="rotate(90 61 55)"/><path d="M61 55Q53 42 61 32 69 42 61 55Z" transform="rotate(-90 61 55)"/></g>
+  </g>
+  <g class="l-house">
+    <path stroke="#5f412c" stroke-width="3" stroke-linecap="round" d="M112 104V114M128 112V122M144 104V114"/>
+    <path fill="#e9c98f" d="M110 92 128 101V114L110 105Z"/><path fill="#cfa869" d="M128 101 146 92V105L128 114Z"/>
+    <path fill="#cfa869" d="M128 102 146 93 137 77Z"/>
+    <path fill="#e8623a" d="M106 93 127 104 138 76 117 65Z"/><path fill="#b94522" d="M127 104 131 102 140 80 149 93 151 90 138 76Z"/>
+  </g>
+</svg>
+</div>
+        <h1>Kampong <span lang="km">កំពង់</span></h1>
+        <p>Build your own little world, then walk through it.</p>
+        <a class="play" href="./game.html"><b>Play</b><small hidden></small></a>
+        <p class="free">Free. No account, nothing to install.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="towns" aria-labelledby="h-towns">
+      <h2 id="h-towns">Choose your first town</h2>
+      <p class="lead" id="towns-lead">Start with a town that is ready, or with nothing but grass.</p>
+      <div class="note" id="bin" hidden></div>
+      <ul class="towns" id="list"></ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="h-do">
+      <h2 id="h-do">What you can do</h2>
+      <div class="show">
+        <figure class="big"><img loading="lazy" src="./home/build.jpg" width="1200" height="750" alt="A town with the building tray open below it, showing three kinds of houses"><figcaption><b>Build it your way.</b> Drag houses, shops, trees and roads into place. Turn them, repaint them, change your mind and undo.</figcaption></figure>
+        <figure><img loading="lazy" src="./home/walk.jpg" width="1200" height="750" alt="A character in a straw hat walking down a street"><figcaption><b>Then walk through it.</b> Go down to the street, run, jump, and say hello to the people, dogs and cows who live there.</figcaption></figure>
+        <figure><img loading="lazy" src="./home/me.jpg" width="1200" height="750" alt="The dressing room with hair styles to choose from"><figcaption><b>Be yourself.</b> Pick your face, hair and clothes. You are the one walking around.</figcaption></figure>
+        <figure><img loading="lazy" src="./home/land.jpg" width="1200" height="750" alt="A town beside a river that comes from a waterfall in the mountains"><figcaption><b>Live by the river.</b> Bridge it, tie up a boat, or open new land all the way from the waterfall to the sea.</figcaption></figure>
+        <figure><img loading="lazy" src="./home/snow.jpg" width="1200" height="750" alt="The same town in the evening while it snows"><figcaption><b>Set the mood.</b> Morning or night, sun, mist, rain or snow. Yes, snow over palm trees.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="h-story"><div class="wrap">
+      <h2 id="h-story">Every town begins at a landing place</h2>
+      <div class="text">
+        <p><span lang="km">កំពង់</span>, <i>kampong</i>, is the Khmer word for a landing place on the water. You can still read it on the map of Cambodia: Kampong Cham, Kampong Thom, Kampong Chhnang. Somebody once tied up a boat there. Then came a house on stilts, a second house, a stall selling fruit, and one day it was a town.</p>
+        <p>This game starts at that moment. You get a piece of green land beside a river. Upstream there is a waterfall, downstream the sea. What it becomes is up to you: a village between rice fields, a floating market, a street of cafés, or one house and two hundred trees.</p>
+        <p>Nobody hurries you. Nothing has to be bought, nothing takes hours to finish, and no town is wrong. When you like what you see from above, go down and walk through it. That is the best part: the street you drew with one finger is suddenly a street, and somebody on it says hello.</p>
+      </div></div>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About Kampong</h2>
+      <p class="lead">An independent game, made in small steps. No ads, no tracking, nothing for sale, and nobody gets hurt. The worst that can happen is a driver with cold noodles.</p>
+      <p><a class="more" href="./about.html">Our promises, and how to reach us</a></p>
+    </section>
+
+    <section class="wrap" aria-labelledby="h-start">
+      <h2 id="h-start">Your first five minutes</h2>
+      <ol class="steps">
+        <li><b>Look around</b>Drag to move and scroll to zoom.</li>
+        <li><b>Press the four arrows</b>Now you are building. Choose something from the tray.</li>
+        <li><b>Drag it into place</b>Press its green tick when it is right.</li>
+        <li><b>Draw a road</b>Choose Road and drag over the grass. Cars and people follow.</li>
+        <li><b>Go for a walk</b>Press the walking person.</li>
+      </ol>
+      <p><a class="more" href="./guide.html">Read the full guide</a></p>
+    </section>
+
+    <section class="wrap" id="questions" aria-labelledby="h-q">
+      <h2 id="h-q">Questions</h2>
+      <div class="faq">
+        <details><summary>What does it cost?</summary><p>Nothing. There are no ads, and nothing in the game is for sale.</p></details>
+        <details><summary>Where are my towns saved?</summary><p>On this device, in this browser. They save by themselves while you build. They do not follow you to another device or another browser yet.</p></details>
+        <details><summary>Can I lose a town?</summary><p>Yes, if you clear the data of this browser. Private windows forget everything when you close them, and some browsers clear pages you have not visited for a while. Saving a town as a file is planned.</p></details>
+        <details><summary>Does it work on a phone?</summary><p>The buttons fit a phone, but the game is made for a computer first. If it feels slow, choose the light picture in Settings.</p></details>
+        <details><summary>Can my friends visit my town?</summary><p>Not yet. Your towns stay with you for now. Visiting each other is the dream for later.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap news" aria-labelledby="h-new"><h2 id="h-new">What’s new</h2><article class="version"><h3>Animals, pets and patient drivers</h3><p class="when">Version 0.7 · 27 December 2026</p><ul><li>Cows, goats, dogs, cats, ducks with ducklings, and birds that fly off when you come close</li><li>People walk their pets</li><li>Every animal has its own voice, and you can pat them</li><li>Cars honk when you stand in the way, and drivers tell you what they think</li><li>An About page, with a way to reach us</li></ul></article><p><a class="more" href="./changelog.html">See every version</a></p></section>
+  </main>
+  <footer class="foot"><div><a class="brand" href="./"><img src="./logo.svg" alt="" width="44" height="44"><b>Kampong</b> <span lang="km">កំពង់</span></a><p>A game where everyone builds their own.</p></div>
+    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 0.7 · © 2026 Kampong</small></footer>
+  <dialog id="new" aria-labelledby="h-pick"><h2 id="h-pick">A new town</h2><ul class="towns pick"></ul><button type="button" class="quiet" data-close>Not now</button></dialog>
+  <dialog id="sure" aria-labelledby="h-sure"><h2 id="h-sure"></h2><p>You can bring back the last town you deleted.</p><div class="row"><button type="button" class="quiet" data-close>Keep it</button><button type="button" class="danger">Delete</button></div></dialog>
+</body>
+</html>
