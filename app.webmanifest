@@ -1,0 +1,26 @@
+{
+ "name": "Kampong",
+ "short_name": "Kampong",
+ "description": "Build your own little world, then walk through it.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#a9dff0",
+ "theme_color": "#a9dff0",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

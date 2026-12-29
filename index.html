@@ -7,12 +7,13 @@
   <meta name="description" content="A calm town-building game in your browser. Lay roads, plant trees, open new land, then walk through the town you made. Free, no account, no waiting.">
   <meta property="og:title" content="Kampong"><meta property="og:description" content="Build your own little world, then walk through it."><meta property="og:type" content="website"><meta property="og:url" content="https://rorpheeyah.github.io/kampong/"><meta property="og:image" content="https://rorpheeyah.github.io/kampong/home/day.jpg"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
-  <script type="module" crossorigin src="./assets/index-BDWdQ9Wf.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/700-D8MdXieO.js">
-  <link rel="modulepreload" crossorigin href="./assets/page-BUXMBT8I.js">
-  <link rel="modulepreload" crossorigin href="./assets/towns-oiu2zfQ4.js">
-  <link rel="stylesheet" crossorigin href="./assets/700-CP4ZTUmt.css">
-  <link rel="stylesheet" crossorigin href="./assets/page-CaAlDbxS.css">
+  <link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#a9dff0">
+  <script type="module" crossorigin src="./assets/index-CUuZYsfm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/700-CHn_aN6Z.js">
+  <link rel="modulepreload" crossorigin href="./assets/page-BkJEgJSh.js">
+  <link rel="modulepreload" crossorigin href="./assets/towns-RrSQzutQ.js">
+  <link rel="stylesheet" crossorigin href="./assets/700-DCW2DfFT.css">
+  <link rel="stylesheet" crossorigin href="./assets/page-Bc3mpkrS.css">
 </head>
 <body class="front">
   <a class="skip" href="#main">Skip to the content</a>
@@ -60,6 +61,7 @@
       <p class="lead" id="towns-lead">Start with a town that is ready, or with nothing but grass.</p>
       <div class="note" id="bin" hidden></div>
       <ul class="towns" id="list"></ul>
+      <p class="file"><button type="button" class="quiet" id="open-file">Open a town file</button><input type="file" id="pick" accept=".json,application/json" aria-label="Town file" hidden></p>
     </section>
 
     <section class="wrap" aria-labelledby="h-do">
@@ -92,7 +94,7 @@
       <h2 id="h-start">Your first five minutes</h2>
       <ol class="steps">
         <li><b>Look around</b>Drag to move and scroll to zoom.</li>
-        <li><b>Press the four arrows</b>Now you are building. Choose something from the tray.</li>
+        <li><b>Press the hammer</b>Now you are building. Choose something from the tray.</li>
         <li><b>Drag it into place</b>Press its green tick when it is right.</li>
         <li><b>Draw a road</b>Choose Road and drag over the grass. Cars and people follow.</li>
         <li><b>Go for a walk</b>Press the walking person.</li>
@@ -104,17 +106,17 @@
       <h2 id="h-q">Questions</h2>
       <div class="faq">
         <details><summary>What does it cost?</summary><p>Nothing. There are no ads, and nothing in the game is for sale.</p></details>
-        <details><summary>Where are my towns saved?</summary><p>On this device, in this browser. They save by themselves while you build. They do not follow you to another device or another browser yet.</p></details>
-        <details><summary>Can I lose a town?</summary><p>Yes, if you clear the data of this browser. Private windows forget everything when you close them, and some browsers clear pages you have not visited for a while. Saving a town as a file is planned.</p></details>
-        <details><summary>Does it work on a phone?</summary><p>The buttons fit a phone, but the game is made for a computer first. If it feels slow, choose the light picture in Settings.</p></details>
+        <details><summary>Where are my towns saved?</summary><p>On this device, in this browser. They save by themselves while you build. If the browser’s data is cleared, they are gone, so save a town as a file now and then: use the arrow button below its picture. The same file opens your town on another device, with “Open a town file”.</p></details>
+        <details><summary>Can I lose a town?</summary><p>Yes, if you clear the data of this browser. Private windows forget everything when you close them, and some browsers clear pages you have not visited for a while. Save a town you love as a file, then it is safe.</p></details>
+        <details><summary>Does it work on a phone?</summary><p>Yes. You walk with your thumbs, and holding the phone on its side shows more. For the whole screen, press Full screen in the settings. On an iPhone, press Share and “Add to Home Screen” instead. If the game feels slow, choose the light picture in Settings.</p></details>
         <details><summary>Can my friends visit my town?</summary><p>Not yet. Your towns stay with you for now. Visiting each other is the dream for later.</p></details>
       </div>
     </section>
 
-    <section class="wrap news" aria-labelledby="h-new"><h2 id="h-new">What’s new</h2><article class="version"><h3>Made for phones</h3><p class="when">Version 0.8 · 29 December 2026</p><ul><li>Walk with a thumb stick, and look around with the other thumb</li><li>Round buttons to run and jump, and a green one to say hello or pat an animal</li><li>Room to build when you hold the phone on its side</li><li>Bigger buttons, and help that explains the fingers</li><li>Jumping works better while you run</li></ul></article><p><a class="more" href="./changelog.html">See every version</a></p></section>
+    <section class="wrap news" aria-labelledby="h-new"><h2 id="h-new">What’s new</h2><article class="version"><h3>A brighter, clearer look</h3><p class="when">Version 0.9 · 29 December 2026</p><ul><li>New buttons with one clear sign each, and colours with a meaning</li><li>Settings in four short pages: World, Sound, Screen and My town</li><li>A calmer phone screen, and you push the thumb stick further to run</li><li>Full screen, on computers and most phones</li><li>Save a town as a file and open it on another device</li><li>The game starts faster</li></ul></article><p><a class="more" href="./changelog.html">See every version</a></p></section>
   </main>
   <footer class="foot"><div><a class="brand" href="./"><img src="./logo.svg" alt="" width="44" height="44"><b>Kampong</b> <span lang="km">កំពង់</span></a><p>A game where everyone builds their own.</p></div>
-    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 0.8 · © 2026 Kampong</small></footer>
+    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 0.9 · © 2026 Kampong</small></footer>
   <dialog id="new" aria-labelledby="h-pick"><h2 id="h-pick">A new town</h2><ul class="towns pick"></ul><button type="button" class="quiet" data-close>Not now</button></dialog>
   <dialog id="sure" aria-labelledby="h-sure"><h2 id="h-sure"></h2><p>You can bring back the last town you deleted.</p><div class="row"><button type="button" class="quiet" data-close>Keep it</button><button type="button" class="danger">Delete</button></div></dialog>
 </body>
