@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="build" content="1798640713594"><script>(() => {
+  <meta name="build" content="1798653190637"><script>(() => {
   try { if (self !== top && new URLSearchParams(location.search).has('in') && parent.fresh) { window.fresh = parent.fresh; return; } } catch { /* in somebody else's page */ }
   const mine = +document.querySelector('meta[name=build]').content, KEY = 'kampong:update:' + location.pathname, q = new URLSearchParams(location.search); let tell = null, told = 0, last = 0, going = false, now = null;
   if (q.has('v')) { q.delete('v'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); }
@@ -47,7 +47,7 @@
     <h2 id="build">Building</h2>
     <img loading="lazy" src="./home/build.jpg" width="1200" height="750" alt="A town with the building tray open below it, showing three kinds of houses">
     <ol><li>Press the orange button with the hammer. The tray opens at the bottom.</li><li>Choose a group, then something in it. The arrows left and right turn the page.</li><li>Drag it to its place. It turns red where it does not fit, and tells you why.</li><li>Press its green tick. The button with the plus places it and hands you another one.</li></ol>
-    <p>While you build, the map holds still, seen from above, so nothing slips away. To see another part of your town, tap the small map, press the arrow keys, drag with the right mouse button, or use two fingers on a phone. When you carry something to the edge of the screen, the map comes along.</p>
+    <p>While you build, you see the map from above, and it never turns or tilts. Drag the grass to move the map; drag a house or a tree to move that. To go far, tap the small map. The arrow keys work too. When you carry something to the edge of the screen, the map comes along.</p>
     <p>To move something, just drag it. To change something, click it while you are building. You can move it, turn it, repaint it, copy it or remove it. Shops and the stadium can also have a name. Undo takes back any step.</p>
     <h2 id="roads">Roads</h2>
     <p>Choose Road, then drag over the land. Crossings, pavements and street lamps appear by themselves, and so do cars and people. Remove road works the same way.</p>
@@ -66,15 +66,18 @@
     <p>Walk into the river, or jump in from a landing place, and you swim. Shift swims faster. You walk out at the bank, or press E next to a landing place to climb out. Nobody ever drowns. Next to a boat, press E to steer it; Space rings its bell, and a boat you built stays where you leave it. Little flags show where your land ends: go there and press E to open the land behind them.</p>
     <p>No keyboard? Play with only the mouse: click the ground and you walk there, hold the button to keep walking, or hold the round arrows on the screen. Press the arrow for forward twice, or hold it for a moment, and you run. You can switch these buttons off in the settings, under Screen.</p>
     <p>Esc, or the button with the globe, takes you back up. Would you rather turn the view yourself? Switch on the <b>Pro camera</b> in the settings, under Screen: the mouse then turns the view, the car goes where you look, and Esc first frees the mouse.</p>
+    <p>People show what they feel in small bubbles while they walk. Say hello to somebody and six pictures appear around the chat button: a wave, a heart, a laugh, a star, a flower and a surprise. Choose one, or press 1 to 6, and they answer with a big picture over their head and a little move. It works in people’s houses, too.</p>
     <h2 id="house">Your house</h2>
     <img loading="lazy" src="./home/house.jpg" width="1200" height="750" alt="Inside your house: a kitchen, a table, a sofa and a bed">
-    <p>The game starts at the gate of your own house: a white fence, a flag and your name on the board. Walk to the door and go in. You can cook, take something from the fridge, eat, shower, switch the lights, sit down, and sleep until morning. Drag sideways to look around; the mouse wheel or two fingers bring you closer. The brush lets you choose colours and add, move and turn furniture. Would you like another house? Click it on the map and choose “Make this my home”.</p>
+    <p>Your own house has a white fence, a flag and your name on the board. Would you like to start every game at its gate? Switch on “Start at my house” in the settings. Walk to the door and go in. You can cook, take something from the fridge, eat, shower, switch the lights, sit down, and sleep until morning. Drag sideways to look around; the mouse wheel or two fingers bring you closer. The brush lets you choose colours and add, move and turn furniture. Would you like another house? Click it on the map and choose “Make this my home”.</p>
     <h2 id="shops">Shops</h2>
     <img loading="lazy" src="./home/shop.jpg" width="1200" height="750" alt="Inside a bakery: a counter full of bread and cakes, with a baker behind it">
     <p>The board in front of each shop shows what it has: bread, flowers, warm drinks, ice cream or noodles. Stop at the door and press the golden button, or E. Take what you like; there is no money in Kampong. In every shop you can also make something yourself: bake, tie a bouquet, mix a drink, stack up to four scoops, or fill a bowl of noodles. Sit down at a table, or take it with you.</p>
     <h2 id="visit">Visiting people</h2>
     <img loading="lazy" src="./home/visit.jpg" width="1200" height="750" alt="Visiting somebody at home, who is happy about a gift">
     <p>Stop at the door of any house and knock. Mostly somebody asks you in. Sometimes they are busy; knock once more and the door opens. Every house looks different inside. Talk to the people, sit down with them, and bring a gift from your basket: often you get something back.</p>
+    <h2 id="island">The island</h2>
+    <p>Out in the sea lives a small round people. Press the round island picture on the map, or the island itself, and the ferry takes you there from every town. In a town with a river the ferry has its own port on the bank: walk onto it and step on board. You can also steer a boat down to the sea and sail across. Say hello to the round friends: they hop, spin, roll and answer you with pictures. Walking works as in your town. The map button shows the whole island from above: drag to move it, and click where you want to go. The boat button takes you home, to the place you left.</p>
     <h2 id="stadium">The stadium</h2>
     <img loading="lazy" src="./home/stadium.jpg" width="1200" height="750" alt="Watching a football match from a seat between other people">
     <p>Click the stadium and press Open, or walk to its gate. Take a free seat and watch the Mangoes play the Dolphins. Cheer, and the people around you join in. Cheer three times quickly, and a wave goes around the whole stadium.</p>
@@ -113,6 +116,6 @@
     </div>
   </main>
   <footer class="foot"><div><a class="brand" href="./"><img src="./logo.svg" alt="" width="44" height="44"><b>Kampong</b> <span lang="km">កំពង់</span></a><p>A game where everyone builds their own.</p></div>
-    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 1.9 · © 2026 Kampong</small></footer>
+    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 2.0 · © 2026 Kampong</small></footer>
 </body>
 </html>
