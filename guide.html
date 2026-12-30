@@ -2,14 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="build" content="1798637238004"><script>(() => {
+  try { if (self !== top && new URLSearchParams(location.search).has('in') && parent.fresh) { window.fresh = parent.fresh; return; } } catch { /* in somebody else's page */ }
+  const mine = +document.querySelector('meta[name=build]').content, KEY = 'kampong:update:' + location.pathname, q = new URLSearchParams(location.search); let tell = null, told = 0, last = 0, going = false, now = null;
+  if (q.has('v')) { q.delete('v'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); }
+  const store = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
+  const word = () => { const d = document.querySelector('iframe')?.contentDocument ?? document, m = d.querySelector('#loader .msg'); if (m) { m.textContent = 'Getting the new version…'; m.hidden = false; } };
+  /** fetches this page anew and opens it. When the old one still comes back, it goes by another address, which nobody has kept */
+  async function go() {
+    if (going || !now) return; going = true; store(KEY, Date.now()); word(); let ok = false; const pause = new Promise(r => setTimeout(r, 700));
+    try { ok = (await (await fetch(location.pathname + location.search, { cache: 'reload', signal: AbortSignal.timeout(6000) })).text()).includes(`content="${now.build}"`); } catch { /* then the other way */ }
+    await pause; if (ok) return location.reload(); q.set('v', now.build); location.replace(`${location.pathname}?${q}${location.hash}`);
+  }
+  async function check() {
+    last = Date.now(); let d; try { d = await (await fetch(`./version.json?${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(5000) })).json(); } catch { return; }   // no internet: play on
+    if (!(d?.build > 0)) return; now = d; api.now = d; if (d.build <= mine) return api.same?.(d); if (tell) { if (told !== d.build) { told = d.build; tell(d); } return; }
+    if (document.getElementById('loader') || document.querySelector('iframe') || performance.now() < 4000) if (Date.now() - (+store(KEY) || 0) > 20000) go();   // never round and round
+  }
+  const api = window.fresh = { mine, now: null, go, check, same: null, get old() { return !!now && now.build > mine; }, /** the game runs: from here on it is asked, not reloaded */ ready(f, same) { tell = f; api.same = same; if (now && !going) (now.build > mine ? (told = now.build, f) : same)?.(now); } };
+  check(); setInterval(() => { if (!document.hidden) check(); }, 6e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 6e4) check(); });
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guide: Kampong</title>
   <meta name="description" content="How to build, walk and explore in Kampong, with every key and button.">
   <meta property="og:title" content="Kampong"><meta property="og:description" content="Build your own little world, then walk through it."><meta property="og:type" content="website"><meta property="og:url" content="https://rorpheeyah.github.io/kampong/"><meta property="og:image" content="https://rorpheeyah.github.io/kampong/home/day.jpg"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-BnyTyFZV.js"></script>
-  <script type="module" crossorigin src="./assets/page-C3DboIKa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/page-Bc3mpkrS.css">
+  <script type="module" crossorigin src="./assets/page-MuFq6oCE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/page-BL4Fd5tG.css">
   <link rel="stylesheet" crossorigin href="./assets/700-DCW2DfFT.css">
 </head>
 <body>
@@ -18,14 +39,14 @@
   <main id="main" class="wrap read">
     <h1>Guide</h1>
     <p class="lead">Everything you can do, in the order you will probably want it.</p>
-    <nav class="toc" aria-label="On this page"><a href="#look">Looking around</a><a href="#build">Building</a><a href="#roads">Roads</a><a href="#river">The river</a><a href="#land">New land</a><a href="#walk">Walking</a><a href="#house">Your house</a><a href="#shops">Shops</a><a href="#visit">Visiting</a><a href="#stadium">The stadium</a><a href="#phone">On a phone</a><a href="#animals">Animals</a><a href="#you">You</a><a href="#towns">Your towns</a><a href="#settings">Settings</a><a href="#keys">All keys</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#look">Looking around</a><a href="#build">Building</a><a href="#roads">Roads</a><a href="#river">The river</a><a href="#land">New land</a><a href="#walk">Walking</a><a href="#house">Your house</a><a href="#shops">Shops</a><a href="#visit">Visiting</a><a href="#stadium">The stadium</a><a href="#phone">On a phone</a><a href="#animals">Animals</a><a href="#pets">Pets</a><a href="#drivers">Drivers</a><a href="#you">You</a><a href="#towns">Your towns</a><a href="#settings">Settings</a><a href="#keys">All keys</a></nav>
     <h2 id="look">Looking around</h2>
     <p>Drag the map to move it. Scroll or pinch to zoom. Drag with the right mouse button to turn the view.</p>
     <p>On the right side, the cube switches between a flat map, a 3D view, and a low view between the buildings. The curved arrow turns the map. The little house brings you back to the middle.</p>
     <p>Click a building to read about it. Click a person or a car to stop them: people talk, cars honk.</p>
     <h2 id="build">Building</h2>
     <img loading="lazy" src="./home/build.jpg" width="1200" height="750" alt="A town with the building tray open below it, showing three kinds of houses">
-    <ol><li>Press the yellow button with hammer. The tray opens at the bottom.</li><li>Choose a group, then something in it.</li><li>Drag it to its place. It turns red where it does not fit, and tells you why.</li><li>Press its green tick. The button with the plus places it and hands you another one.</li></ol>
+    <ol><li>Press the orange button with the hammer. The tray opens at the bottom.</li><li>Choose a group, then something in it. The arrows left and right turn the page.</li><li>Drag it to its place. It turns red where it does not fit, and tells you why.</li><li>Press its green tick. The button with the plus places it and hands you another one.</li></ol>
     <p>While you build, the map holds still, seen from above, so nothing slips away. To see another part of your town, tap the small map, press the arrow keys, drag with the right mouse button, or use two fingers on a phone. When you carry something to the edge of the screen, the map comes along.</p>
     <p>To move something, just drag it. To change something, click it while you are building. You can move it, turn it, repaint it, copy it or remove it. Shops and the stadium can also have a name. Undo takes back any step.</p>
     <h2 id="roads">Roads</h2>
@@ -43,7 +64,8 @@
     <p>Press the walking person to go down to the street, or drag it onto the map and drop yourself exactly where you want to start. Move with W A S D or the arrow keys and the view follows you by itself. Drag to look around; when you let go, the view goes back behind you. Hold Shift to run, press Space to jump. You can jump onto benches, hedges, fences, flower beds and even into the fountain. Next to a bench, press E to sit down; walk or jump to stand up. E also lets you ride a cow or a goat, which goes where you steer it. Cars stop when you stand in front of them: press E to drive, or R to sit on the roof and be driven around. The car brakes for people and animals by itself, and Space is the horn. Press E again to hop off. C changes between seeing yourself and seeing through your own eyes. M opens the big map.</p>
     <p>Pick apples, oranges, mangoes, coconuts, flowers and the wild flowers in the grass, or take fruit from a market stall. You can carry four things: one in your hand and three in your basket. T changes what you hold. Eat it, feed it to any animal with F, put it down, or give it to somebody and see what they say. Everything is free, and it grows back at once.</p>
     <p>Walk into the river, or jump in from a landing place, and you swim. Shift swims faster. You walk out at the bank, or press E next to a landing place to climb out. Nobody ever drowns. Next to a boat, press E to steer it; Space rings its bell, and a boat you built stays where you leave it. Little flags show where your land ends: go there and press E to open the land behind them.</p>
-    <p>Esc takes you back up. Would you rather turn the view yourself? Switch on the <b>Pro camera</b> in the settings, under Screen: the mouse then turns the view, the car goes where you look, and Esc first frees the mouse.</p>
+    <p>No keyboard? Play with only the mouse: click the ground and you walk there, hold the button to keep walking, or hold the round arrows on the screen. Press the arrow for forward twice, or hold it for a moment, and you run. You can switch these buttons off in the settings, under Screen.</p>
+    <p>Esc, or the button with the globe, takes you back up. Would you rather turn the view yourself? Switch on the <b>Pro camera</b> in the settings, under Screen: the mouse then turns the view, the car goes where you look, and Esc first frees the mouse.</p>
     <h2 id="house">Your house</h2>
     <img loading="lazy" src="./home/house.jpg" width="1200" height="750" alt="Inside your house: a kitchen, a table, a sofa and a bed">
     <p>The game starts at the gate of your own house: a white fence, a flag and your name on the board. Walk to the door and go in. You can cook, take something from the fridge, eat, shower, switch the lights, sit down, and sleep until morning. Drag sideways to look around; the mouse wheel or two fingers bring you closer. The brush lets you choose colours and add, move and turn furniture. Would you like another house? Click it on the map and choose “Make this my home”.</p>
@@ -61,12 +83,17 @@
     <p>While you walk, your left thumb steers and your right thumb looks around. Push the stick further to run. The button on the right jumps, and a green button appears when you can say hello, ride an animal or a car, or sit down on a bench. The map button takes you back. Holding the phone on its side shows more of the town.</p>
     <h2 id="full">Full screen</h2>
     <p>The button with the four corners fills the whole screen with your town, on a computer, a tablet or an Android phone. On a phone you find it in the settings. An iPhone does not allow this for web pages: press Share there, then “Add to Home Screen”, and open the game from the new icon. That one keeps towns of its own, so take a town with you as a file.</p>
-    <h2 id="animals">Animals and drivers</h2>
+    <h2 id="animals">Animals</h2>
     <img loading="lazy" src="./home/animals.jpg" width="1200" height="750" alt="Cows, a dog and a person in a field">
     <p>Cows, goats, dogs, cats, hens, ducks and birds live in your town by themselves. Look for the husky, the shiba and the pug, and plant a rice field to meet the water buffalo: you can ride it. The more land and houses you have, the more of them you meet. Click one, or press F next to it when you walk. Ground birds fly off when you come too close.</p>
     <p>Some people walk their dog. One walks a cat, one a husky, one a pug.</p>
     <p>Every animal eats from your hand, and each has a favourite food. A dog you feed comes along with you for a while.</p>
+    <h2 id="pets">Pets of your own</h2>
+    <p>Give a dog or a cat something to eat, then press the heart, or R. Choose a name, and it comes to live with you. You can have four pets. They walk beside you, ride on the roof of your car and in your boat, and sleep in your house.</p>
+    <p>At home, press F next to a pet, or the paw. You can pat it, give it a new name, let it wait at home, or say goodbye: then it lives with the other animals again.</p>
+    <h2 id="drivers">Drivers</h2>
     <p>Stand in front of a car and it stops. Stay there, and the driver has something to say about it. After a while the car drives around you, when the other lane is free.</p>
+    <p>Next to a car, press E to drive it yourself. On a computer, the orange button with the lightning gives you a short boost, also in a boat.</p>
     <h2 id="you">You</h2>
     <p>Press the round picture at the top left to open the dressing room. Drag the figure to turn it. Give yourself a name and people will use it.</p>
     <h2 id="towns">Your towns</h2>
@@ -83,6 +110,6 @@
     </div>
   </main>
   <footer class="foot"><div><a class="brand" href="./"><img src="./logo.svg" alt="" width="44" height="44"><b>Kampong</b> <span lang="km">កំពង់</span></a><p>A game where everyone builds their own.</p></div>
-    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 1.7 · © 2026 Kampong</small></footer>
+    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 1.8 · © 2026 Kampong</small></footer>
 </body>
 </html>

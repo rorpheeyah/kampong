@@ -2,14 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="build" content="1798637238004"><script>(() => {
+  try { if (self !== top && new URLSearchParams(location.search).has('in') && parent.fresh) { window.fresh = parent.fresh; return; } } catch { /* in somebody else's page */ }
+  const mine = +document.querySelector('meta[name=build]').content, KEY = 'kampong:update:' + location.pathname, q = new URLSearchParams(location.search); let tell = null, told = 0, last = 0, going = false, now = null;
+  if (q.has('v')) { q.delete('v'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); }
+  const store = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
+  const word = () => { const d = document.querySelector('iframe')?.contentDocument ?? document, m = d.querySelector('#loader .msg'); if (m) { m.textContent = 'Getting the new version…'; m.hidden = false; } };
+  /** fetches this page anew and opens it. When the old one still comes back, it goes by another address, which nobody has kept */
+  async function go() {
+    if (going || !now) return; going = true; store(KEY, Date.now()); word(); let ok = false; const pause = new Promise(r => setTimeout(r, 700));
+    try { ok = (await (await fetch(location.pathname + location.search, { cache: 'reload', signal: AbortSignal.timeout(6000) })).text()).includes(`content="${now.build}"`); } catch { /* then the other way */ }
+    await pause; if (ok) return location.reload(); q.set('v', now.build); location.replace(`${location.pathname}?${q}${location.hash}`);
+  }
+  async function check() {
+    last = Date.now(); let d; try { d = await (await fetch(`./version.json?${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(5000) })).json(); } catch { return; }   // no internet: play on
+    if (!(d?.build > 0)) return; now = d; api.now = d; if (d.build <= mine) return api.same?.(d); if (tell) { if (told !== d.build) { told = d.build; tell(d); } return; }
+    if (document.getElementById('loader') || document.querySelector('iframe') || performance.now() < 4000) if (Date.now() - (+store(KEY) || 0) > 20000) go();   // never round and round
+  }
+  const api = window.fresh = { mine, now: null, go, check, same: null, get old() { return !!now && now.build > mine; }, /** the game runs: from here on it is asked, not reloaded */ ready(f, same) { tell = f; api.same = same; if (now && !going) (now.build > mine ? (told = now.build, f) : same)?.(now); } };
+  check(); setInterval(() => { if (!document.hidden) check(); }, 6e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 6e4) check(); });
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Kampong</title>
   <meta name="description" content="What Kampong is, what it promises its players, and how to reach its maker.">
   <meta property="og:title" content="Kampong"><meta property="og:description" content="Build your own little world, then walk through it."><meta property="og:type" content="website"><meta property="og:url" content="https://rorpheeyah.github.io/kampong/"><meta property="og:image" content="https://rorpheeyah.github.io/kampong/home/day.jpg"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-BnyTyFZV.js"></script>
-  <script type="module" crossorigin src="./assets/page-C3DboIKa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/page-Bc3mpkrS.css">
+  <script type="module" crossorigin src="./assets/page-MuFq6oCE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/page-BL4Fd5tG.css">
   <link rel="stylesheet" crossorigin href="./assets/700-DCW2DfFT.css">
 </head>
 <body>
@@ -34,6 +55,6 @@
     <p>Kampong is an independent game. It is not connected to any other game, company or real town.</p>
   </main>
   <footer class="foot"><div><a class="brand" href="./"><img src="./logo.svg" alt="" width="44" height="44"><b>Kampong</b> <span lang="km">កំពង់</span></a><p>A game where everyone builds their own.</p></div>
-    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 1.7 · © 2026 Kampong</small></footer>
+    <nav aria-label="All pages"><a href="./game.html">Play</a><a href="./#towns">My towns</a><a href="./#story">Story</a><a href="./#questions">Questions</a><a href="./guide.html">Guide</a><a href="./changelog.html">What’s new</a><a href="./about.html">About</a><a href="./about.html#contact">Contact</a><a href="./licence.html">Licence and credits</a><a href="./licence.html#privacy">Privacy</a></nav><small>Version 1.8 · © 2026 Kampong</small></footer>
 </body>
 </html>

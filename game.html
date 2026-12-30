@@ -2,13 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="build" content="1798637238004"><script>(() => {
+  try { if (self !== top && new URLSearchParams(location.search).has('in') && parent.fresh) { window.fresh = parent.fresh; return; } } catch { /* in somebody else's page */ }
+  const mine = +document.querySelector('meta[name=build]').content, KEY = 'kampong:update:' + location.pathname, q = new URLSearchParams(location.search); let tell = null, told = 0, last = 0, going = false, now = null;
+  if (q.has('v')) { q.delete('v'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash); }
+  const store = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : sessionStorage.setItem(k, v); } catch { return null; } };
+  const word = () => { const d = document.querySelector('iframe')?.contentDocument ?? document, m = d.querySelector('#loader .msg'); if (m) { m.textContent = 'Getting the new version…'; m.hidden = false; } };
+  /** fetches this page anew and opens it. When the old one still comes back, it goes by another address, which nobody has kept */
+  async function go() {
+    if (going || !now) return; going = true; store(KEY, Date.now()); word(); let ok = false; const pause = new Promise(r => setTimeout(r, 700));
+    try { ok = (await (await fetch(location.pathname + location.search, { cache: 'reload', signal: AbortSignal.timeout(6000) })).text()).includes(`content="${now.build}"`); } catch { /* then the other way */ }
+    await pause; if (ok) return location.reload(); q.set('v', now.build); location.replace(`${location.pathname}?${q}${location.hash}`);
+  }
+  async function check() {
+    last = Date.now(); let d; try { d = await (await fetch(`./version.json?${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(5000) })).json(); } catch { return; }   // no internet: play on
+    if (!(d?.build > 0)) return; now = d; api.now = d; if (d.build <= mine) return api.same?.(d); if (tell) { if (told !== d.build) { told = d.build; tell(d); } return; }
+    if (document.getElementById('loader') || document.querySelector('iframe') || performance.now() < 4000) if (Date.now() - (+store(KEY) || 0) > 20000) go();   // never round and round
+  }
+  const api = window.fresh = { mine, now: null, go, check, same: null, get old() { return !!now && now.build > mine; }, /** the game runs: from here on it is asked, not reloaded */ ready(f, same) { tell = f; api.same = same; if (now && !going) (now.build > mine ? (told = now.build, f) : same)?.(now); } };
+  check(); setInterval(() => { if (!document.hidden) check(); }, 6e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 6e4) check(); });
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kampong</title>
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#a9dff0">
-  <script type="module" crossorigin src="./assets/game-CAoRXxCt.js"></script>
+  <script type="module" crossorigin src="./assets/game-CO264jAc.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="stylesheet" crossorigin href="./assets/game-Bbuyi1Ag.css">
+  <link rel="stylesheet" crossorigin href="./assets/game-B4RHxTBY.css">
 </head>
 <body>
   <div id="map"></div>
